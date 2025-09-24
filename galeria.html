@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dadaísmo - Galería</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="logo">
+      <img src="logo.png" width="300" alt="Logo Dadaísmo">
+    </div>
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="artistas.html">Artistas</a></li>
+        <li><a href="obras.html">Obras</a></li>
+        <li><a href="galeria.html" class="activo">Galería</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="simbologia.html">Simbología</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="galeria">
+    <h1>Galería de Imágenes</h1>
+    <div class="grid">
+      <img src="grupo.jpg" width="300" alt="Grupo">
+      <img src="hanna.jpg" width="300" alt="Hannah">
+      <img src="muneca.jpg" width="300" alt="Muñeca">
+      <img src="poema.jpg" width="300" alt="Poema">
+      <img src="portada.jpg" width="300" alt="Portada">
+      <img src="bici.jpg" width="300" alt="Bici">
+      <img src="simbolo.jpg" width="300" alt="Símbolo">
+      <img src="ball.jpg" width="300" alt="Ball">
+      <img src="tzara.jpg" width="300" alt="Tzara">
+      <img src="tzaraportrait.jpg" width="300" alt="Retrato Tzara">
+      <img src="urinalmarcel.jpg" width="300" alt="Urinal Duchamp">
+      <img src="hannaaa.jpg" width="300" alt="Retrato Hannah">
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>© 2025 Dadaísmo</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="cerrar">&times;</span>
+    <img class="lightbox-contenido" id="imgGrande" alt="">
+    <a class="anterior">&#10094;</a>
+    <a class="siguiente">&#10095;</a>
+  </div>
+
+  <!-- JavaScript embebido -->
+  <script>
+    const imagenes = document.querySelectorAll('.grid img');
+    const lightbox = document.getElementById('lightbox');
+    const imgGrande = document.getElementById('imgGrande');
+    const cerrar = document.querySelector('.cerrar');
+    const anterior = document.querySelector('.anterior');
+    const siguiente = document.querySelector('.siguiente');
+
+    let indiceActual = 0;
+
+    // Abrir imagen
+    imagenes.forEach((img, i) => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'block';
+        imgGrande.src = img.src;
+        indiceActual = i;
+      });
+    });
+
+    // Cerrar
+    cerrar.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+
+    // Navegar
+    function mostrarImagen(n) {
+      indiceActual += n;
+      if (indiceActual < 0) indiceActual = imagenes.length - 1;
+      if (indiceActual >= imagenes.length) indiceActual = 0;
+      imgGrande.src = imagenes[indiceActual].src;
+    }
+
+    anterior.addEventListener('click', () => mostrarImagen(-1));
+    siguiente.addEventListener('click', () => mostrarImagen(1));
+
+    // Cerrar al hacer click fuera
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.style.display = 'none';
+      }
+    });
+
+    // Navegar con teclado
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.style.display === 'block') {
+        if (e.key === 'ArrowLeft') mostrarImagen(-1);
+        if (e.key === 'ArrowRight') mostrarImagen(1);
+        if (e.key === 'Escape') lightbox.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

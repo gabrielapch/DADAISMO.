@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dadaísmo - Obras</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="logo">
+      <img src="logo.png" width="300" alt="Logo Dadaísmo">
+    </div>
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="artistas.html">Artistas</a></li>
+        <li><a href="obras.html" class="activo">Obras</a></li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="simbologia.html">Simbología</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+  <section class="obras">
+
+    <!-- Duchamp Fountain -->
+    <article class="obra">
+      <img src="fountain.jpg" alt="Fountain" width="300">
+      <h3>Fountain (1917)</h3>
+      <p><strong>Autor:</strong> Marcel Duchamp</p>
+      <p><strong>Técnica:</strong> Ready-made (urinario de porcelana firmado “R. Mutt”).</p>
+      <p><strong>Descripción:</strong> Pieza que desafió las nociones de arte al presentar un objeto cotidiano como escultura. Es uno de los símbolos más influyentes del arte conceptual.</p>
+    </article>
+
+    <!-- Duchamp L.H.O.O.Q. -->
+    <article class="obra">
+      <img src="lhooq.jpg" alt="L.H.O.O.Q." width="300">
+      <h3>L.H.O.O.Q. (1919)</h3>
+      <p><strong>Autor:</strong> Marcel Duchamp</p>
+      <p><strong>Técnica:</strong> Intervención sobre postal impresa.</p>
+      <p><strong>Descripción:</strong> Postal de la Mona Lisa con bigote y perilla dibujados. Sátira que cuestiona la veneración hacia el arte clásico.</p>
+    </article>
+
+    <!-- Hannah Höch Kitchen Knife -->
+    <article class="obra">
+      <img src="kitchen-knife.jpg" alt="Cut with the Kitchen Knife" width="300">
+      <h3>Cut with the Kitchen Knife Dada Through the Last Weimar Beer-Belly Cultural Epoch of Germany (1919)</h3>
+      <p><strong>Autora:</strong> Hannah Höch</p>
+      <p><strong>Técnica:</strong> Fotomontaje.</p>
+      <p><strong>Descripción:</strong> Collage que mezcla retratos de políticos, imágenes industriales y figuras femeninas para criticar la política y reivindicar el papel de la mujer.</p>
+    </article>
+
+    <!-- Hannah Höch Dada Puppen -->
+    <article class="obra">
+      <img src="dada-dolls.jpg" alt="Dada Puppen" width="300">
+      <h3>Dada Puppen (Dada Dolls) (1916)</h3>
+      <p><strong>Autora:</strong> Hannah Höch</p>
+      <p><strong>Técnica:</strong> Escultura textil.</p>
+      <p><strong>Descripción:</strong> Muñecos surrealistas hechos con tela y otros materiales, que exploran la identidad y el cuerpo de manera irónica.</p>
+    </article>
+
+    <!-- Raoul Hausmann The Art Critic -->
+    <article class="obra">
+      <img src="art-critic.png" alt="The Art Critic" width="300">
+      <h3>The Art Critic (1919–1920)</h3>
+      <p><strong>Autor:</strong> Raoul Hausmann</p>
+      <p><strong>Técnica:</strong> Fotomontaje.</p>
+      <p><strong>Descripción:</strong> Composición que ridiculiza a los críticos de arte, usando recortes de periódicos y fotografías.</p>
+    </article>
+
+    <!-- Raoul Hausmann Mechanical Head -->
+    <article class="obra">
+      <img src="mechanical-head.jpg" alt="Mechanical Head" width="300">
+      <h3>Mechanical Head (1919)</h3>
+      <p><strong>Autor:</strong> Raoul Hausmann</p>
+      <p><strong>Técnica:</strong> Escultura-assemblage.</p>
+      <p><strong>Descripción:</strong> Cabeza de maniquí intervenida con objetos cotidianos, representación de la mecanización de la mente humana.</p>
+    </article>
+
+    <!-- Francis Picabia L’Oeil Cacodylate -->
+    <article class="obra">
+      <img src="oeil-cacodylate.jpg" alt="L’Oeil Cacodylate" width="300">
+      <h3>L’Oeil Cacodylate (1921)</h3>
+      <p><strong>Autor:</strong> Francis Picabia</p>
+      <p><strong>Técnica:</strong> Óleo sobre lienzo con inscripciones.</p>
+      <p><strong>Descripción:</strong> Gran ojo central rodeado de frases, firmas y pequeños dibujos, combinando pintura, escritura y humor.</p>
+    </article>
+
+    <!-- Francis Picabia La Sainte Vierge -->
+    <article class="obra">
+      <img src="sainte-vierge.jpg" alt="La Sainte Vierge" width="300">
+      <h3>La Sainte Vierge (1920)</h3>
+      <p><strong>Autor:</strong> Francis Picabia</p>
+      <p><strong>Técnica:</strong> Óleo y dibujo técnico.</p>
+      <p><strong>Descripción:</strong> Representación mecánica e irónica de la Virgen María, fusionando religión y tecnología.</p>
+    </article>
+
+  </section>
+</main>
+
+
+  <footer>
+    <p>&copy; 2025 - Sitio web sobre el Dadaísmo</p>
+  </footer>
+
+ <!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <span class="cerrar">&times;</span>
+  <img class="lightbox-contenido" id="imgGrande" alt="">
+</div>
+
+
+  <script>
+  const imagenes = document.querySelectorAll('.obras img');
+  const lightbox = document.getElementById('lightbox');
+  const imgGrande = document.getElementById('imgGrande');
+  const cerrar = document.querySelector('.cerrar');
+
+  // Abrir al hacer clic en imagen
+  imagenes.forEach((img) => {
+    img.addEventListener('click', () => {
+      lightbox.style.display = 'block';
+      imgGrande.src = img.src;
+    });
+  });
+
+  // Cerrar con la X
+  cerrar.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+  });
+
+  // Cerrar clickeando fuera de la imagen
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.style.display = 'none';
+    }
+  });
+</script>
+
+
+  </script>
+</body>
+</html>
